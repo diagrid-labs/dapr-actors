@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Service", "Service\Service.csproj", "{3E9760D4-A707-487F-8B73-3ECB080749C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppHost", "AppHost\AppHost.csproj", "{221E94E6-8535-4BC0-AFA0-4B5E1A47E172}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceDefaults", "ServiceDefaults\ServiceDefaults.csproj", "{796232D6-344F-4A88-9F10-3A23EDC2554D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3E9760D4-A707-487F-8B73-3ECB080749C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E9760D4-A707-487F-8B73-3ECB080749C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E9760D4-A707-487F-8B73-3ECB080749C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E9760D4-A707-487F-8B73-3ECB080749C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{221E94E6-8535-4BC0-AFA0-4B5E1A47E172}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{221E94E6-8535-4BC0-AFA0-4B5E1A47E172}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{221E94E6-8535-4BC0-AFA0-4B5E1A47E172}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{221E94E6-8535-4BC0-AFA0-4B5E1A47E172}.Release|Any CPU.Build.0 = Release|Any CPU
+		{796232D6-344F-4A88-9F10-3A23EDC2554D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{796232D6-344F-4A88-9F10-3A23EDC2554D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{796232D6-344F-4A88-9F10-3A23EDC2554D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{796232D6-344F-4A88-9F10-3A23EDC2554D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {409D8B04-7025-42BC-BC2A-AF3F6A089623}
+	EndGlobalSection
+EndGlobal
