@@ -77,19 +77,54 @@ Everything around the actors — the cache, the service, the UI container, and a
 
 ## Prerequisites
 
-- [Dapr CLI, initialized](https://docs.dapr.io/getting-started/) (`dapr init`)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Podman or Docker
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (the `global.json` pins 10.0.400 or a later 10.0 patch)
+- Docker or Podman. Aspire runs Valkey, the UI and the proxy as containers.
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2 (see below)
+- The Aspire CLI 13.6.5 (see below). The demo uses Aspire 13.x packages, so don't install the 17.x CLI.
+
+### Dapr runtime 1.19.2
+
+If you have an older Dapr runtime initialized (for example 1.16 from an earlier demo), remove it first:
+
+```
+dapr uninstall
+dapr init --runtime-version 1.19.2
+dapr --version
+```
+
+`dapr --version` must show `Runtime version: 1.19.2`.
+
+### Aspire CLI 13.6.5
+
+Install exactly this version (macOS and Linux):
+
+```
+curl -fsSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 13.6.5
+```
+
+On Windows (PowerShell):
+
+```
+iex "& { $(irm https://aka.ms/aspire/get/install.ps1) } -Version 13.6.5"
+```
+
+Check it with `aspire --version`, which must show `13.6.5`. If you already have a newer Aspire CLI, run the command above again to replace it.
 
 ## Run it
 
-From this `actors/csharp/sdk` directory, start the Aspire app host:
+From the root of the repo, start the Aspire app host:
 
 ```bash
 dotnet run --project AppHost
 ```
 
-That brings up everything: the state store, the Dapr-sidecar'd service, the UI, and the proxy. Watch the console for the **Aspire dashboard** URL to see each resource and its logs.
+Or, with the Aspire CLI:
+
+```bash
+aspire run
+```
+
+That brings up everything: the state store, the Dapr-sidecar'd service, the UI, and the proxy. Watch the console for the **Aspire dashboard** URL to see each resource and its logs. The proxy listens on port 80, so nothing else may use it. On macOS an unprivileged process can't bind port 80, so `http://dapr-actors.localhost` may not answer there. The UI container and the service still run, and their ports are shown in the dashboard.
 
 Once it's up, open the UI:
 
@@ -98,6 +133,20 @@ http://dapr-actors.localhost
 ```
 
 Add a detector or two, hit **Trigger**, and watch every detector flip to `alarm` and then clear itself a few seconds later. The service's API is also browsable (OpenAPI / Scalar) — find its endpoint in the Aspire dashboard.
+
+---
+
+## Tests
+
+```bash
+dotnet test --project tests/Service.Tests
+```
+
+The AppHost smoke test starts the whole app and needs Docker and Dapr. It uses the fixed ports 6380 and 80, so stop the demo first:
+
+```bash
+dotnet test --project tests/AppHost.SmokeTests
+```
 
 ---
 
