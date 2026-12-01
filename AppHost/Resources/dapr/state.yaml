@@ -9,7 +9,7 @@ spec:
     - name: actorStateStore
       value: "true"
     - name: redisHost
-      value: localhost:6379
+      value: localhost:6380
     - name: redisPassword # Optional.
       value: zxczxc123
 #    - name: enableTLS
