@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.3.5">
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -14,9 +14,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Aspire.Hosting.Valkey" Version="13.3.5" />
-      <PackageReference Include="Aspire.Hosting.Yarp" Version="13.3.5" />
-      <PackageReference Include="CommunityToolkit.Aspire.Hosting.Dapr" Version="13.0.0" />
+      <PackageReference Include="Aspire.Hosting.Valkey" />
+      <PackageReference Include="Aspire.Hosting.Yarp" />
+      <PackageReference Include="CommunityToolkit.Aspire.Hosting.Dapr" />
     </ItemGroup>
 
 </Project>
