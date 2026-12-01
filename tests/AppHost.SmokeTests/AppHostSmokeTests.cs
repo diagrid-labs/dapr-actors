@@ -7,7 +7,7 @@ namespace AppHost.SmokeTests;
 
 // Starts the whole AppHost (Valkey, the Service with its Dapr sidecar, the UI and the proxy) and
 // needs Docker and an initialized Dapr (dapr init --runtime-version 1.19.2). It uses the fixed
-// port 6380 for Valkey (the Dapr state component points at it) and port 80 for the proxy,
+// port 6380 for Valkey (the Dapr state component points at it) and port 8080 for the proxy,
 // so stop `aspire run` / `dotnet run --project AppHost` first.
 public class AppHostSmokeTests
 {

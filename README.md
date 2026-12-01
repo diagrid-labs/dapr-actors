@@ -124,12 +124,12 @@ Or, with the Aspire CLI:
 aspire run
 ```
 
-That brings up everything: the state store, the Dapr-sidecar'd service, the UI, and the proxy. Watch the console for the **Aspire dashboard** URL to see each resource and its logs. The proxy listens on port 80, so nothing else may use it. On macOS an unprivileged process can't bind port 80, so `http://dapr-actors.localhost` may not answer there. The UI container and the service still run, and their ports are shown in the dashboard.
+That brings up everything: the state store, the Dapr-sidecar'd service, the UI, and the proxy. Watch the console for the **Aspire dashboard** URL to see each resource and its logs. The proxy listens on port 8080, so nothing else may use it. The UI is at http://dapr-actors.localhost:8080.
 
 Once it's up, open the UI:
 
 ```
-http://dapr-actors.localhost
+http://dapr-actors.localhost:8080
 ```
 
 Add a detector or two, hit **Trigger**, and watch every detector flip to `alarm` and then clear itself a few seconds later. The service's API is also browsable (OpenAPI / Scalar) — find its endpoint in the Aspire dashboard.

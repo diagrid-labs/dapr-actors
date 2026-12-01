@@ -44,7 +44,7 @@ var ui = builder.AddContainer("ui", "ghcr.io/denoland/deno", "2.9.8")
     .WithEntrypoint("sh")
     .WithArgs("-c", "cd /app && deno install --frozen && deno task dev --host 0.0.0.0 --port 5173")
     .WithHttpEndpoint(targetPort: 5173, name: "http")
-    .WithEnvironment("VITE_SERVICE_URL", "http://api.dapr-actors.localhost")
+    .WithEnvironment("VITE_SERVICE_URL", "http://api.dapr-actors.localhost:8080")
     .WaitFor(service)
 ;
 
@@ -53,7 +53,7 @@ builder
     .WithImageTag("2.3.0-preview.5")
     .WithContainerName("dapr-actors-proxy")
     .WaitFor(ui)
-    .WithHostPort(80)
+    .WithHostPort(8080)
     .WithConfiguration((yarpConfiguration) =>
     {
         yarpConfiguration.AddRoute(service.GetEndpoint("http")).WithMatchHosts("api.dapr-actors.localhost");
