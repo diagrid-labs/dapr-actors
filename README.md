@@ -134,6 +134,41 @@ http://dapr-actors.localhost
 
 Add a detector or two, hit **Trigger**, and watch every detector flip to `alarm` and then clear itself a few seconds later. The service's API is also browsable (OpenAPI / Scalar) — find its endpoint in the Aspire dashboard.
 
+## Inspect the actors with the Dapr Dev Dashboard
+
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. Look at the `SmokeDetectorActor` and `DeviceManagerActor` instances that the `service` resource hosts, and their state.
+
+Install it on macOS or Linux:
+
+```sh
+curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh
+```
+
+Or on Windows (PowerShell):
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex
+```
+
+Start it while the demo is running:
+
+```sh
+diagrid-dev-dashboard
+```
+
+It opens your browser at `http://localhost:9090`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/actors-dark.png">
+  <img alt="Dapr Dev Dashboard: actors" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/actors-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/actor-detail-dark.png">
+  <img alt="Dapr Dev Dashboard: actor detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/actor-detail-light.png">
+</picture>
+
+
 ---
 
 ## Tests
